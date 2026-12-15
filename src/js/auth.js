@@ -1,8 +1,6 @@
 const form = document.getElementById("form");
 const username = document.getElementById("username");
 const email = document.getElementById("email");
-const password = document.getElementById("password");
-const passwordConfirmation = document.getElementById("password-confirmation");
 
 form.addEventListener("submit", (Event) => {
   Event.preventDefault();
@@ -54,7 +52,7 @@ function checkInputEmail() {
     const emailRegex = /^(?![0-9]+@)(?![^\s@]+\.(?:com|net|org|br|io|gov|edu)\b@)[^\s@]+@(?![0-9]+\.)[^\s@]+\.[^\s@]+$/;
 
     if (emailValue === "") {
-      errorInput(email, "email Obrigatorio")
+      errorInput(email, "Email Obrigatorio")
     }
 
     else if (!emailRegex.test(emailValue)) {
@@ -76,7 +74,6 @@ form.addEventListener("input", () => {
 
 });
 
-
 form.addEventListener("input", () => {
 
   if (passwordConfirmation.parentElement.classList.contains("error")) {
@@ -85,11 +82,17 @@ form.addEventListener("input", () => {
   
 });
 
+form.addEventListener("input", () => {
+
+  if (password.parentElement.classList.contains("error")) {
+    checkInputPassword();
+  }
+  
+});
+
 function checkForm() {
   checkInputUsername();
-  checkInputPassword();
   checkInputEmail();
-  checkInputPasswordConfimation();
 
   const formItems =form.querySelectorAll(".form-content")
   const isValid = [...formItems].every((item) => {
