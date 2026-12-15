@@ -1,0 +1,105 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: "Xmind", sans-serif;
+}
+
+:root {
+    --background: #303030;
+    --background-form: #404040;
+    --background-input: #505050;
+    --outline-form: #292929;
+    --text-color: white;
+    --enphansis-color: #07af31;
+    --error-color: rgb(241, 76, 76);
+}
+
+body {
+    display: flex;
+    background-color: var(--background);
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+.form-container {
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 700px;
+    width: 100%;
+}
+
+.header {
+    text-align: center;
+}
+
+.form {
+    padding: 20px;
+}
+
+.form-content {
+    display: flex;
+    align-items: left;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-content input {
+    background-color: var(--background-input);
+    width: 100%;
+    padding: 15px;
+    outline: solid 2px var(--outline-form);
+    border-radius: 10px;
+    color: var(--text-color);
+    border: none;
+}
+
+.form-content label {
+    min-width: 100px;
+}
+
+
+.form-content span {
+    visibility: hidden;
+}
+
+.form-container button {
+    width: 100%;
+    align-items: center;
+    background-color: var(--enphansis-color);
+    color: var(--text-color);
+    outline: solid 1px var(--outline-form);
+    border: none;
+    padding: 15px;
+    margin-top: 20px;
+    gap: 10px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+}
+
+.form-container button:hover {
+    outline: solid 2px white;
+    border-radius: 10px;    
+}
+
+.form-container sup {
+    font-size: 9px;
+}
+
+/* errors */
+
+.form-content.error span {
+    display: flex;
+    color: var(--error-color);
+    font-size: 0.9rem;
+    text-decoration: none;
+    visibility: visible;
+}
+
+.form-content.error input {
+    outline: solid 2px var(--error-color);
+}
